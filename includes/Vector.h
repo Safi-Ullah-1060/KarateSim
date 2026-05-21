@@ -49,8 +49,7 @@ public:
   void push_back(const T &val) {
     if (sz == cap)
       grow();
-    data[sz] = val;
-    sz++;
+    data[sz++] = val;
   }
 
   void pop_back() {
@@ -69,7 +68,7 @@ public:
     sz++;
   }
 
-  void remove(int index) {
+  void remove_at(int index) {
     if (index < 0 || index >= sz)
       return;
     for (int i = index; i < sz - 1; i++)
@@ -77,13 +76,22 @@ public:
     sz--;
   }
 
+  void remove(T val) {
+    for (int i = 0; i < sz; i++) {
+      if (data[i] == val) {
+        remove_at(i);
+        break;
+      }
+    }
+  }
+
   T &operator[](int index) { return data[index]; }
 
   const int &operator[](int index) const { return data[index]; }
 
-  T size() const { return sz; }
+  int size() const { return sz; }
 
-  T capacity() const { return cap; }
+  int capacity() const { return cap; }
 
   friend ostream &operator<<(ostream &out, const Vector &v) {
     out << "[";
